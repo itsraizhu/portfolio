@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F3F6F1;
+  --surface: #E9EFE5;
+  --surface-card: #FFFFFF;
+  --text: #10261D;
+  --text-muted: #3A5448;
+  --green: #12573A;
+  --green-hover: #0E442D;
+  --green-ink: #F3F6F1;
+  --mustard: #D9A21B;
+  --mustard-ink: #10261D;
+  --red: #D2141B;
+  --border: rgba(16, 38, 29, 0.16);
+  --border-strong: rgba(16, 38, 29, 0.32);
+  --terminal-bg: #0D2018;
+  --terminal-bar: #132C21;
+  --terminal-text: #EDF3EC;
+  --terminal-muted: #98B5A5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1A13;
+    --surface: #11281E;
+    --surface-card: #0F231A;
+    --text: #F3F6F1;
+    --text-muted: #ACC2B7;
+    --green: #196D4A;
+    --green-hover: #218159;
+    --green-ink: #F3F6F1;
+    --mustard: #E3AC22;
+    --mustard-ink: #0A1A13;
+    --red: #E8343B;
+    --border: rgba(243, 246, 241, 0.15);
+    --border-strong: rgba(243, 246, 241, 0.3);
+    --terminal-bg: #06110C;
+    --terminal-bar: #0D2118;
+    --terminal-text: #F3F6F1;
+    --terminal-muted: #93B1A1;
+  }
+}
+
+html {
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.font-terminal {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@keyframes terminal-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background-color: var(--mustard);
+  animation: terminal-blink 1.05s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Visible keyboard focus ring */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--mustard);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
