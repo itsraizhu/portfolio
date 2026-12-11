@@ -1,0 +1,39 @@
+/* ==========================================================================
+   REACT BITS — GHOST CURSOR CSS
+   Fluid Volumetric Smoke WebGL2 Cursor Simulation
+   ========================================================================== */
+
+/* Global viewport overlay stage - positioned BEHIND cards & content */
+.ghost-cursor-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1; /* Sits behind cards and interactive content */
+}
+
+/* Component Container */
+.ghost-cursor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* WebGL2 Simulation Canvas */
+.ghost-cursor__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+
